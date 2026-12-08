@@ -12,6 +12,10 @@ var postgres = builder.AddPostgres("postgres")
 	.WithLifetime(ContainerLifetime.Persistent)
 	.WithContainerRuntimeArgs("--label", $"com.docker.compose.project={dockerProject}")
 	.WithPgAdmin(pgAdmin => pgAdmin
+		// dpage/pgadmin4:9.15.0 is a broken image (/venv/bin/python3 missing, container exits 126).
+		.WithImageTag("9.12.0")
+		.WithLifetime(ContainerLifetime.Persistent)
+		.WithContainerName("dailywork-pgadmin")
 		.WithContainerRuntimeArgs("--label", $"com.docker.compose.project={dockerProject}"));
 
 var db = postgres.AddDatabase("dailywork");
