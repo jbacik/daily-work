@@ -14,6 +14,7 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     pool: 'forks',
+    maxWorkers: 4,
     server: {
       deps: {
         inline: ['@asamuzakjp/css-color', '@csstools/css-calc'],
